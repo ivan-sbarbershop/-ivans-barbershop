@@ -6,8 +6,8 @@
 <title>Ivan's Barbershop · Reservas</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#151210">
-<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png?v=3" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="IVAN'S BARBERSHOP">
@@ -17,12 +17,12 @@
 <meta property="og:site_name" content="Ivan's Barbershop">
 <meta property="og:title" content="Ivan's Barbershop · Reservas">
 <meta property="og:description" content="Reserva tu cita en línea. Donde cada corte es un ritual — precisión y estilo con Ivan's Barbershop.">
-<meta property="og:image" content="https://ivan-sbarbershop.github.io/-ivans-barbershop/icons/og-image.png">
+<meta property="og:image" content="https://ivan-sbarbershop.github.io/-ivans-barbershop/icons/og-image.png?v=3">
 <meta property="og:url" content="https://ivan-sbarbershop.github.io/-ivans-barbershop/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ivan's Barbershop · Reservas">
 <meta name="twitter:description" content="Reserva tu cita en línea. Donde cada corte es un ritual — precisión y estilo con Ivan's Barbershop.">
-<meta name="twitter:image" content="https://ivan-sbarbershop.github.io/-ivans-barbershop/icons/og-image.png">
+<meta name="twitter:image" content="https://ivan-sbarbershop.github.io/-ivans-barbershop/icons/og-image.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -57,7 +57,7 @@
     content:"";
     position:fixed;
     inset:0;
-    background-image:url('icons/icon-512.png');
+    background-image:url('icons/logo.png?v=3');
     background-repeat:no-repeat;
     background-position:center 62%;
     background-size:min(620px, 110vw) min(620px, 110vw);
@@ -110,9 +110,20 @@
     font-size:clamp(28px, 8.2vw, 44px); line-height:0.95; margin:6px 0 2px; color:var(--cream);
     text-shadow:0 2px 0 rgba(0,0,0,0.4);
   }
+  header.top .brand-wrap{
+    position:relative; width:min(260px, 72vw); margin:2px auto 4px;
+  }
   header.top .brand-logo{
-    display:block; margin:4px auto 2px; width:min(160px, 42vw); height:auto;
+    display:block; width:100%; height:auto;
     filter:drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+  }
+  /* Zona tocable justo encima del ícono y número de WhatsApp del logo */
+  header.top .logo-wa-link{
+    position:absolute; left:22%; width:56%; top:67%; height:12%;
+    border-radius:10px; display:block; -webkit-tap-highlight-color:rgba(212,175,55,0.25);
+  }
+  header.top .logo-wa-hint{
+    font-size:11px; color:var(--cream-dim); margin-bottom:8px; letter-spacing:0.02em;
   }
   header.top .sub{color:var(--cream-dim); font-size:13px; letter-spacing:0.02em;}
 
@@ -402,7 +413,11 @@
 
 <header class="top">
   <button id="navBarbero" class="barber-access" title="Panel del barbero">✂️</button>
-  <img src="icons/icon-512.png" alt="Ivan's Barbershop" class="brand-logo">
+  <div class="brand-wrap">
+    <img src="icons/logo.png?v=3" alt="Barbería IVN" class="brand-logo">
+    <a id="logoWhatsapp" class="logo-wa-link" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a la barbería"></a>
+  </div>
+  <div class="logo-wa-hint">Toca el número del logo para escribirnos por WhatsApp</div>
   <div class="sub">HAZ QUE TU PRÓXIMO CORTE SEA DIFERENTE. ENCUENTRA TU ESTILO Y MARCA LA DIFERENCIA.</div>
   <div class="auth-bar" id="authBar">
     <button id="btnAuthOpen" class="auth-pill">Iniciar sesión</button>
@@ -1265,6 +1280,10 @@ function irAVistaBarbero(){
 
 navBarbero.addEventListener("click", irAVistaBarbero);
 volverAReservas.addEventListener("click", irAVistaCliente);
+
+// El logo del encabezado lleva al WhatsApp de la barbería.
+document.getElementById("logoWhatsapp").href =
+  `https://wa.me/${BARBER_WHATSAPP}?text=${encodeURIComponent("Hola, quiero información de Barbería IVN")}`;
 
 /* =========================================================
    VISTA CLIENTE
